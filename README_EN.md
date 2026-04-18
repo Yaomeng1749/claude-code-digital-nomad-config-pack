@@ -67,6 +67,17 @@ Read ~/.claude/CLAUDE.md and list the available skills, agents, and commands.
 
 ## Capability Map
 
+### 0. Automation Workflow Guide Coverage
+
+This release fills the workflow surfaces that were referenced by `Claude Code 自动化工作流指南.md` but were missing from the distributable pack:
+
+- Superpowers auto-trigger skills: `brainstorming`, `writing-plans`, `executing-plans`, `test-driven-development`, `systematic-debugging`, `dispatching-parallel-agents`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`, `finishing-a-development-branch`, `using-git-worktrees`, `subagent-driven-development`
+- Hand-crafted automation skills and commands: `simplify` / `/simplify`, `loop` / `/loop`
+- Legacy compatibility entries: `/brainstorm`, `/write-plan`, `/execute-plan`
+- Existing staged automation commands remain included: `/phase-research`, `/phase-plan`, `/phase-implement`, `/phase-test`, `/phase-review`, `/phase-ship`, `/phase-design`, `/phase-validate`, `/phase-execute`, `/phase-verify`, `/phase-auto`
+
+After installation, the main configuration surface includes roughly 198 skills, 88 commands, and 42 agents. The public release zip still excludes login state, local runtime state, and `settings.local.json`.
+
 ### 1. Research And Paper Automation
 
 Useful for academic workflows, experiment planning, and paper writing:
@@ -221,6 +232,10 @@ No. This is a personal configuration bundle. Some parts are derived from or insp
 ```text
 dist/ClaudeCode-Config-Pack.zip
 ```
+
+Latest update:
+
+- 2026-04-18: added the Superpowers skills, `simplify`, `loop`, and compatibility slash commands referenced by the automation workflow guide, then refreshed the release archive checksum.
 
 Verify with:
 

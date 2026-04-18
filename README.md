@@ -67,6 +67,17 @@ bash install.sh
 
 ## 能力地图
 
+### 0. 自动化工作流指南补全
+
+本版已对照《Claude Code 自动化工作流指南》补齐之前没有打进配置包的自动化入口：
+
+- Superpowers 自动触发 skills：`brainstorming`、`writing-plans`、`executing-plans`、`test-driven-development`、`systematic-debugging`、`dispatching-parallel-agents`、`verification-before-completion`、`requesting-code-review`、`receiving-code-review`、`finishing-a-development-branch`、`using-git-worktrees`、`subagent-driven-development`
+- 手搓自动化 skills 和命令：`simplify` / `/simplify`、`loop` / `/loop`
+- 兼容旧入口：`/brainstorm`、`/write-plan`、`/execute-plan`
+- 阶段化自动化命令继续保留：`/phase-research`、`/phase-plan`、`/phase-implement`、`/phase-test`、`/phase-review`、`/phase-ship`、`/phase-design`、`/phase-validate`、`/phase-execute`、`/phase-verify`、`/phase-auto`
+
+安装后的主配置面包含约 198 个 skills、88 个 commands、42 个 agents。公开发布 zip 仍然移除了登录态、本机状态和 `settings.local.json`。
+
 ### 1. 研究与论文自动化
 
 适合学术研究、论文写作、实验设计、结果分析：
@@ -223,6 +234,10 @@ ClaudeCode-Config-Pack/
 ```text
 dist/ClaudeCode-Config-Pack.zip
 ```
+
+最近更新：
+
+- 2026-04-18：补齐自动化工作流指南中的 Superpowers skills、`simplify`、`loop` 和兼容 slash commands，并刷新发布包校验值。
 
 校验：
 
