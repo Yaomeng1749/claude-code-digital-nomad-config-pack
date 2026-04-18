@@ -1,0 +1,17 @@
+{
+  "name": "claude-cmux-skill",
+  "owner": {
+    "name": "Dennis Nasarov"
+  },
+  "plugins": [
+    {
+      "name": "claude-cmux-skill",
+      "source": "./",
+      "description": "Skill for orchestrating independent Claude Code sessions in cmux terminal — split panes, agent monitoring, browser automation, sidebar metadata, notifications, and full CLI coverage.",
+      "version": "2.0.0",
+      "author": {
+        "name": "Dennis Nasarov"
+      }
+    }
+  ]
+}

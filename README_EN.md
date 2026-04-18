@@ -2,11 +2,11 @@
 
 # Claude Code Automation Config Pack
 
-**A portable global skills / agents / plugins bundle for Claude Code**
+**A portable skills / agents / commands / plugins configuration folder for Claude Code**
 
-An integrated Claude Code workspace for academic research, software engineering, solution design, code review, automation, and defensive security auditing.
+A browsable Claude Code workflow configuration for research, software delivery, solution design, code review, testing, and defensive security auditing.
 
-[中文](README.md) · [Install](#quick-install) · [Capability Map](#capability-map) · [Security Notes](#security-notes)
+[中文](README.md) · [Quick Install](#quick-install) · [Phase Automation Skills](#phase-automation-skills) · [Security Notes](#security-notes)
 
 </div>
 
@@ -14,73 +14,76 @@ An integrated Claude Code workspace for academic research, software engineering,
 
 ## What This Is
 
-This repository publishes a portable Claude Code configuration pack. Its goal is to turn repeatable AI workflows from ad-hoc prompts into reusable **skills, agents, commands, plugins, rules, hooks, and scripts**.
+This repository distributes a Claude Code configuration pack. The installable package is committed directly as the `ClaudeCode-Config-Pack/` folder instead of being hidden inside a zip archive, so it can be inspected, audited, forked, diffed, and maintained more easily.
 
-It combines several families of capabilities:
+The configuration includes:
 
-| Area | Purpose |
-|---|---|
-| Academic research automation | ARIS-inspired research workflows: literature review, novelty checking, experiment planning, paper writing, review loops |
-| Everything Claude Code | Agents, skills, commands, hooks, rules, continuous learning, and engineering workflows |
-| Superpowers-style workflows | Stronger context management, task decomposition, verification, and execution discipline |
-| Defensive security tooling | Security review, pentest checklists, secret-leak patterns, and configuration-risk detection |
-| Software development automation | Staged workflows from requirement understanding to implementation, testing, review, and delivery |
-| Solution design automation | PRD/PRP, architecture planning, experiment roadmaps, and documentation workflows |
+- skills: domain workflows for research, engineering, security, and automation
+- agents: specialized definitions for review, architecture, testing, security, and build repair
+- commands: Claude Code slash-command workflow documents
+- plugins: Claude Code plugin marketplace/cache compatibility content
+- rules/hooks/scripts: engineering rules, automation hooks, and helper scripts
+- mcp-configs: common MCP configuration templates
 
-> This is not an official Anthropic, ARIS, Everything Claude Code, or Superpowers project. It is a personal/team-oriented configuration bundle for Claude Code environment migration.
+The public repository excludes local runtime state: login credentials, tokens, sessions, history, sqlite databases, logs, and `settings.local.json`.
 
 ## Quick Install
 
-Clone this repository:
-
 ```bash
 git clone https://github.com/Yaomeng1749/claude-code-automation-config-pack.git
-cd claude-code-automation-config-pack
-```
-
-Verify the archive:
-
-```bash
-shasum -a 256 -c SHA256SUMS
-```
-
-Unpack and install:
-
-```bash
-unzip dist/ClaudeCode-Config-Pack.zip
-cd ClaudeCode-Config-Pack
+cd claude-code-automation-config-pack/ClaudeCode-Config-Pack
 bash install.sh
 ```
 
 The installer will:
 
-- Back up your current `~/.claude`
-- Merge `skills/`, `agents/`, `commands/`, `plugins/`, `rules/`, `hooks/`, and scripts
-- Rewrite the public `__HOME__` placeholder to the current machine's `$HOME`
-- Avoid copying local auth, sessions, history, sqlite databases, and logs
+- back up the current `~/.claude` to `~/.claude-config-backup-<timestamp>`
+- merge `skills/`, `agents/`, `commands/`, `plugins/`, `rules/`, `hooks/`, and `scripts/`
+- rewrite the public `__HOME__` placeholder to the target machine’s `$HOME`
+- skip auth, sessions, history, sqlite databases, logs, and other local state files
 
-After installation, restart Claude Code and run:
+After installation, restart Claude Code and ask it to read the configuration:
 
 ```text
-Read ~/.claude/CLAUDE.md and list the available skills, agents, and commands.
+Read ~/.claude/AGENTS.md and list the available skills, agents, and commands.
 ```
 
-## Capability Map
+## Phase Automation Skills
 
-### 0. Automation Workflow Guide Coverage
+These skills split automation into explicit stages. Each stage can be called directly, or chained by `phase-auto`.
 
-This release fills the workflow surfaces that were referenced by `Claude Code 自动化工作流指南.md` but were missing from the distributable pack:
+### Six Software Delivery Phases
 
-- Superpowers auto-trigger skills: `brainstorming`, `writing-plans`, `executing-plans`, `test-driven-development`, `systematic-debugging`, `dispatching-parallel-agents`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`, `finishing-a-development-branch`, `using-git-worktrees`, `subagent-driven-development`
-- Hand-crafted automation skills and commands: `simplify` / `/simplify`, `loop` / `/loop`
-- Legacy compatibility entries: `/brainstorm`, `/write-plan`, `/execute-plan`
-- Existing staged automation commands remain included: `/phase-research`, `/phase-plan`, `/phase-implement`, `/phase-test`, `/phase-review`, `/phase-ship`, `/phase-design`, `/phase-validate`, `/phase-execute`, `/phase-verify`, `/phase-auto`
+| Skill | Goal | Main Actions |
+|---|---|---|
+| `phase-research` | Requirement understanding | Search current and external implementations, read project context, check docs, question requirements, produce a research report |
+| `phase-plan` | Planning and design | Produce PRD, implementation plan, acceptance criteria, test strategy, risk list, and diagrams when useful |
+| `phase-implement` | Implementation | Execute the plan with TDD, small changes, targeted checks, and build/test repair |
+| `phase-test` | Test validation | Run unit, integration, E2E, coverage, regression, and lightweight security checks |
+| `phase-review` | Code review | Review quality, security, language-specific risks, and optionally run multi-model review |
+| `phase-ship` | Delivery | Run final verification, prepare commits, write PR summaries, test plans, and branch handoff notes |
 
-After installation, the main configuration surface includes roughly 198 skills, 88 commands, and 42 agents. The public release zip still excludes login state, local runtime state, and `settings.local.json`.
+### Four Solution / Non-Code Delivery Phases
 
-### 1. Research And Paper Automation
+| Skill | Goal | Main Actions |
+|---|---|---|
+| `phase-design` | Solution design | Turn a broad direction into candidate solutions using research, first-principles filtering, architecture review, and PRD drafting |
+| `phase-validate` | Solution validation | Validate security, architecture, quality gates, assumptions, and optional multi-model adversarial review |
+| `phase-execute` | Solution execution | Break a validated plan into verifiable units and execute with TDD, build repair, and systematic debugging |
+| `phase-verify` | Post-execution verification | Run final code review, security review, E2E checks, multi-model review, and PR preparation |
 
-Useful for academic workflows, experiment planning, and paper writing:
+### Orchestrator
+
+`phase-auto` selects the route automatically:
+
+```text
+Software delivery: phase-research -> phase-plan -> phase-implement -> phase-test -> phase-review -> phase-ship
+Solution design:   phase-design -> phase-validate -> phase-execute -> phase-verify
+```
+
+## Other Capabilities
+
+### Research And Paper Automation
 
 - `research-lit`: literature review and related work synthesis
 - `novelty-check`: novelty checking against prior work
@@ -90,63 +93,31 @@ Useful for academic workflows, experiment planning, and paper writing:
 - `paper-plan` / `paper-write` / `paper-compile`: plan, draft, and compile papers
 - `auto-review-loop`: iterative external-review-style improvement loops
 
-### 2. Staged Software Development
+### Superpowers Workflows
 
-The development lifecycle is split into explicit phases:
+- `brainstorming`
+- `writing-plans`
+- `executing-plans`
+- `test-driven-development`
+- `systematic-debugging`
+- `dispatching-parallel-agents`
+- `verification-before-completion`
+- `requesting-code-review`
+- `receiving-code-review`
+- `finishing-a-development-branch`
+- `using-git-worktrees`
+- `subagent-driven-development`
 
-- Requirement understanding: search-first, docs, context gathering
-- Planning and design: plan, PRD/PRP, architecture decomposition
-- Implementation: phase-implement, multi-execute, worker/agent collaboration
-- Verification: TDD, verify, quality-gate, E2E
-- Review: code-review, security-review, language-specific reviewers
-- Delivery and learning: update-docs, save-session, checkpoint
-
-### 3. Specialized Agents
-
-The bundle includes dedicated subagents for:
+### Engineering And Security
 
 - Review: `code-reviewer`, `typescript-reviewer`, `python-reviewer`, `java-reviewer`
-- Build fixes: `build-error-resolver`, `go-build-resolver`, `rust-build-resolver`
+- Build repair: `build-error-resolver`, `go-build-resolver`, `rust-build-resolver`
 - Architecture: `architect`, `planner`, `tech-lead-orchestrator`
-- Security: `security-reviewer`
 - Testing: `qa-test-agent`, `e2e-runner`
-- Performance: `performance-optimizer`
-- Open source workflows: `opensource-forker`, `opensource-packager`
-
-### 4. Defensive Security And Audit Workflows
-
-For authorized defensive security testing:
-
-- API key / token / secret leak checks
-- `.env`, Docker, and CI/CD configuration review
-- Web security checklists: XSS, SQL injection, CSRF, path traversal, auth bypass
-- Dependency and supply-chain risk hints
-- Pentest finding logs and remediation tracking templates
-
-### 5. Automation Hooks And Engineering Discipline
-
-Claude Code hook and script surfaces include:
-
-- Command logging and cost tracking
-- Quality gates and build-finished notifications
-- Git push and commit-quality reminders
-- Documentation write warnings
-- Security scan wrappers
-- Session start, compact, and save-session helpers
+- Security: `security-reviewer`, `security-review`, `security-scan`, `full-security-pentest`
+- Simplification and loops: `simplify`, `loop`
 
 ## Repository Layout
-
-```text
-dist/
-  ClaudeCode-Config-Pack.zip     # Installable config archive
-SHA256SUMS                       # Archive checksum
-README.md                        # Chinese README
-README_EN.md                     # English README
-NOTICE.md                        # Attribution and disclaimer
-SECURITY.md                      # Security notes
-```
-
-Main archive layout:
 
 ```text
 ClaudeCode-Config-Pack/
@@ -154,8 +125,8 @@ ClaudeCode-Config-Pack/
   README.md
   MANIFEST.md
   claude-home/
-    CLAUDE.md
     AGENTS.md
+    CLAUDE.md
     skills/
     agents/
     commands/
@@ -164,6 +135,10 @@ ClaudeCode-Config-Pack/
     hooks/
     scripts/
     mcp-configs/
+NOTICE.md
+SECURITY.md
+README.md
+README_EN.md
 ```
 
 ## Requirements
@@ -176,13 +151,13 @@ Base requirements:
 - `rsync`
 - `perl`
 - `git`
-- Node.js 20+, ideally with `npm` / `npx`
+- Node.js 20+
 - Python 3.10+
 
 Recommended tools:
 
 - `gh` for GitHub workflows
-- `rg` for fast code search
+- `rg` for fast search
 - `tmux` / `cmux` for long-running multi-agent work
 - `pnpm` / `bun` / `uv`
 - Docker
@@ -191,54 +166,37 @@ Recommended tools:
 
 ## Security Notes
 
-The public archive has been cleaned before publication:
+The public repository has been cleaned:
 
-- No Claude Code login state
-- No `auth.json`
-- No sessions, history, telemetry, sqlite databases, or logs
-- Local `settings.local.json` removed
-- Local absolute paths replaced with `__HOME__`, then rewritten during installation
+- no Claude Code login state
+- no `auth.json`
+- no sessions, history, telemetry, sqlite databases, or logs
+- no `settings.local.json`
+- local absolute paths are replaced with `__HOME__` and rewritten during installation
 
-Still, this is a powerful automation bundle. Before installing:
+Before installing, inspect:
 
-1. Inspect `CLAUDE.md`, `settings.json`, `hooks/`, and `scripts/`
-2. Make sure you trust the hooks and scripts
-3. Start without production credentials
-4. Use security-related skills only for authorized defensive testing
+1. `ClaudeCode-Config-Pack/claude-home/AGENTS.md`
+2. `ClaudeCode-Config-Pack/claude-home/settings.json`
+3. `ClaudeCode-Config-Pack/claude-home/hooks/`
+4. `ClaudeCode-Config-Pack/claude-home/scripts/`
+
+Use security-related skills only for authorized defensive testing.
 
 ## FAQ
 
-### Will this overwrite my existing Claude Code setup?
+### Will this overwrite an existing Claude Code setup?
 
-The installer backs up your current `~/.claude` to `~/.claude-config-backup-<timestamp>` before merging the new configuration.
+The installer backs up the current `~/.claude` before merging the new configuration.
 
-### Does this include API keys?
+### Why is the package a folder instead of a zip?
 
-It should not. The public archive excludes auth, sessions, history, sqlite databases, logs, and local settings. You should still inspect the package before use.
+A folder is easier to audit, diff, fork, and customize. If an archive is needed, run this from the repository root:
+
+```bash
+zip -qry ClaudeCode-Config-Pack.zip ClaudeCode-Config-Pack
+```
 
 ### Is this an official plugin?
 
-No. This is a personal configuration bundle. Some parts are derived from or inspired by ARIS, Everything Claude Code, Superpowers, and defensive security tooling. Follow each upstream project's license and usage boundaries.
-
-## Who This Is For
-
-- Developers who want Claude Code to behave like a durable engineering workspace
-- Researchers who want research, experiments, implementation, and paper writing in one flow
-- Teams building reusable AI development workflows
-- Users who need stronger code review, testing, documentation, and security automation
-
-## Current Release
-
-```text
-dist/ClaudeCode-Config-Pack.zip
-```
-
-Latest update:
-
-- 2026-04-18: added the Superpowers skills, `simplify`, `loop`, and compatibility slash commands referenced by the automation workflow guide, then refreshed the release archive checksum.
-
-Verify with:
-
-```bash
-shasum -a 256 -c SHA256SUMS
-```
+No. This is an unofficial configuration bundle that includes content from, or inspired by, multiple open and public workflow sources. Follow the relevant upstream licenses and usage boundaries.
