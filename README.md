@@ -1,10 +1,10 @@
 <div align="center">
 
-# Claude Code 自动化配置包
+# Claude Code 数字游民配置包
 
-**面向 Claude Code 的可迁移 skills / agents / commands / plugins 配置文件夹**
+**面向 Claude Code 的可迁移数字游民 AI 工作台配置文件夹**
 
-把研究、软件开发、方案设计、代码审查、测试验证和防御式安全审计整理成可安装的 Claude Code 工作流配置。
+把研究、软件开发、方案设计、代码审查、测试验证和防御式安全审计整理成一套可跨设备复制的 Claude Code 工作台配置。
 
 [English](README_EN.md) · [快速安装](#快速安装) · [阶段化自动化-skills](#阶段化自动化-skills) · [安全说明](#安全说明)
 
@@ -14,7 +14,9 @@
 
 ## 这是什么
 
-这是一个 Claude Code 配置分发包。仓库直接包含可安装文件夹 `ClaudeCode-Config-Pack/`，不再把配置藏在压缩包里，便于浏览、审计、fork、diff 和二次维护。
+这是一个 Claude Code 配置分发包，定位是“数字游民 AI 工作台”：适合经常在多台电脑、临时开发机、云主机或新环境之间切换的人，把常用的 AI workflow、skills、agents、commands、plugins 和规则一次性带走。
+
+仓库直接包含可安装文件夹 `ClaudeCode-Config-Pack/`，不再把配置藏在压缩包里，便于浏览、审计、fork、diff 和二次维护。
 
 配置内容包括：
 
@@ -30,8 +32,8 @@
 ## 快速安装
 
 ```bash
-git clone https://github.com/Yaomeng1749/claude-code-automation-config-pack.git
-cd claude-code-automation-config-pack/ClaudeCode-Config-Pack
+git clone https://github.com/Yaomeng1749/claude-code-digital-nomad-config-pack.git
+cd claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack
 bash install.sh
 ```
 

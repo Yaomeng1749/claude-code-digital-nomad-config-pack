@@ -1,6 +1,6 @@
-# Claude Code 配置包
+# Claude Code 数字游民配置包
 
-这个包用于把当前机器的 Claude Code 配置迁移到另一台电脑。
+这个包用于把 Claude Code 工作台配置迁移到其他电脑或新环境。
 
 ## 本次补全
 

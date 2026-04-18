@@ -1,10 +1,10 @@
 <div align="center">
 
-# Claude Code Automation Config Pack
+# Claude Code Digital Nomad Config Pack
 
-**A portable skills / agents / commands / plugins configuration folder for Claude Code**
+**A portable digital-nomad AI workspace configuration folder for Claude Code**
 
-A browsable Claude Code workflow configuration for research, software delivery, solution design, code review, testing, and defensive security auditing.
+A browsable Claude Code workspace pack for research, software delivery, solution design, code review, testing, and defensive security auditing across multiple machines.
 
 [中文](README.md) · [Quick Install](#quick-install) · [Phase Automation Skills](#phase-automation-skills) · [Security Notes](#security-notes)
 
@@ -14,7 +14,9 @@ A browsable Claude Code workflow configuration for research, software delivery, 
 
 ## What This Is
 
-This repository distributes a Claude Code configuration pack. The installable package is committed directly as the `ClaudeCode-Config-Pack/` folder instead of being hidden inside a zip archive, so it can be inspected, audited, forked, diffed, and maintained more easily.
+This repository distributes a Claude Code configuration pack designed as a digital nomad AI workspace: a portable setup for people who regularly move between laptops, temporary machines, cloud hosts, and fresh environments while keeping the same skills, agents, commands, plugins, and rules.
+
+The installable package is committed directly as the `ClaudeCode-Config-Pack/` folder instead of being hidden inside a zip archive, so it can be inspected, audited, forked, diffed, and maintained more easily.
 
 The configuration includes:
 
@@ -30,8 +32,8 @@ The public repository excludes local runtime state: login credentials, tokens, s
 ## Quick Install
 
 ```bash
-git clone https://github.com/Yaomeng1749/claude-code-automation-config-pack.git
-cd claude-code-automation-config-pack/ClaudeCode-Config-Pack
+git clone https://github.com/Yaomeng1749/claude-code-digital-nomad-config-pack.git
+cd claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack
 bash install.sh
 ```
 
