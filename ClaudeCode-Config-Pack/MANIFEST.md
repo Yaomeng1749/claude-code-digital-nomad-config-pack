@@ -1,6 +1,6 @@
 # Manifest
 
-Generated from `__HOME__/.claude`.
+Generated for **project-level deployment** — not installed to `~/.claude`.
 
 Included:
 
@@ -26,7 +26,7 @@ Included:
 - Added command shims: `simplify`, `loop`, `brainstorm`, `write-plan`, `execute-plan`
 - Added phase automation skills: `phase-research`, `phase-plan`, `phase-implement`, `phase-test`, `phase-review`, `phase-ship`, `phase-design`, `phase-validate`, `phase-execute`, `phase-verify`, `phase-auto`
 
-Excluded:
+Excluded (project-relative — no global state):
 
 - auth files
 - local settings
@@ -37,3 +37,4 @@ Excluded:
 - sqlite databases
 - `.git/`
 - `.DS_Store`
+- Any `__HOME__` placeholders (project-local paths only)

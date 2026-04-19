@@ -1,12 +1,12 @@
 <div align="center">
 
-# Claude Code 数字游民配置包
+# Claude Code 项目级配置包
 
-**面向 Claude Code 的可迁移数字游民 AI 工作台配置文件夹**
+**面向 Claude Code 的项目级可迁移配置文件夹**
 
-把研究、软件开发、方案设计、代码审查、测试验证和防御式安全审计整理成一套可跨设备复制的 Claude Code 工作台配置。
+将研究、软件开发、方案设计、代码审查、测试验证和防御式安全审计整理成一套可部署在任意项目内的 Claude Code 工作台配置。
 
-[English](README_EN.md) · [快速安装](#快速安装) · [阶段化自动化-skills](#阶段化自动化-skills) · [安全说明](#安全说明)
+[English](README_EN.md) · [快速使用](#快速使用) · [阶段化自动化-skills](#阶段化自动化-skills) · [安全说明](#安全说明)
 
 </div>
 
@@ -14,9 +14,12 @@
 
 ## 这是什么
 
-这是一个 Claude Code 配置分发包，定位是“数字游民 AI 工作台”：适合经常在多台电脑、临时开发机、云主机或新环境之间切换的人，把常用的 AI workflow、skills、agents、commands、plugins 和规则一次性带走。
+这是一个 **项目级** Claude Code 配置分发包，设计理念是"项目即工作台"：把 skills、agents、commands、plugins、rules 和工程规范打包进项目仓库，新成员 clone 后即可拥有统一的 AI 开发环境，无需单独配置全局 Claude Code。
 
-仓库直接包含可安装文件夹 `ClaudeCode-Config-Pack/`，不再把配置藏在压缩包里，便于浏览、审计、fork、diff 和二次维护。
+核心特点：
+- **项目级配置**：不影响全局 `~/.claude`，配置通过环境变量或 `--parent-dir` 指定
+- **零全局污染**：所有配置都在项目 `.claude/` 目录内，不修改用户主目录
+- **团队一致**：每位成员获得相同的 skills 和 agents，确保 AI 辅助行为统一
 
 配置内容包括：
 
@@ -29,25 +32,35 @@
 
 公开仓库已清理本机状态，不包含登录态、token、session、history、sqlite、日志或 `settings.local.json`。
 
-## 快速安装
+## 快速使用
+
+### 方式一：环境变量（推荐）
 
 ```bash
-git clone https://github.com/Yaomeng1749/claude-code-digital-nomad-config-pack.git
+export CLAUDE_CONFIG_DIR=/path/to/your/project
+claude
+```
+
+### 方式二：命令行参数
+
+```bash
+cd /path/to/your/project
+claude --parent-dir .
+```
+
+### 方式三：初始化项目配置
+
+```bash
 cd claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack
 bash install.sh
 ```
 
-安装脚本会：
+安装脚本会在项目根目录创建 `.claude/` 目录并复制配置。
 
-- 备份当前 `~/.claude` 到 `~/.claude-config-backup-<timestamp>`
-- 合并安装 `skills/`、`agents/`、`commands/`、`plugins/`、`rules/`、`hooks/`、`scripts/`
-- 把公开包中的 `__HOME__` 占位符改写成当前机器的 `$HOME`
-- 跳过 auth、session、history、sqlite、日志等本机状态文件
-
-安装后重启 Claude Code，然后让 Claude Code 读取配置：
+使用前验证配置是否生效：
 
 ```text
-请读取 ~/.claude/AGENTS.md，并列出当前可用的 skills、agents、commands。
+读取 .claude/AGENTS.md，并列出当前可用的 skills、agents、commands。
 ```
 
 ## 阶段化自动化 Skills
@@ -122,25 +135,26 @@ bash install.sh
 ## 目录结构
 
 ```text
-ClaudeCode-Config-Pack/
-  install.sh
-  README.md
-  MANIFEST.md
-  claude-home/
-    AGENTS.md
-    CLAUDE.md
-    skills/
-    agents/
-    commands/
-    plugins/
-    rules/
-    hooks/
-    scripts/
-    mcp-configs/
-NOTICE.md
-SECURITY.md
-README.md
-README_EN.md
+claude-code-digital-nomad-config-pack/
+├── .claude/                    # 项目级配置（由 install.sh 生成）
+│   ├── AGENTS.md
+│   ├── CLAUDE.md
+│   ├── skills/
+│   ├── agents/
+│   ├── commands/
+│   ├── plugins/
+│   ├── rules/
+│   ├── hooks/
+│   ├── scripts/
+│   └── mcp-configs/
+├── ClaudeCode-Config-Pack/
+│   ├── install.sh             # 项目级初始化脚本
+│   ├── MANIFEST.md
+│   └── claude-home/           # 配置源文件
+├── NOTICE.md
+├── SECURITY.md
+├── README.md
+└── README_EN.md
 ```
 
 ## 依赖要求
@@ -151,10 +165,7 @@ README_EN.md
 - macOS 或 Linux shell 环境
 - `bash`
 - `rsync`
-- `perl`
 - `git`
-- Node.js 20+
-- Python 3.10+
 
 推荐依赖：
 
@@ -168,36 +179,37 @@ README_EN.md
 
 ## 安全说明
 
-公开仓库已做基础清理：
+项目级配置的隔离优势：
 
-- 不包含 Claude Code 登录态
-- 不包含 `auth.json`
-- 不包含 session、history、telemetry、sqlite、日志
-- 不包含 `settings.local.json`
-- 本机绝对路径已替换为 `__HOME__`，安装时会改写成目标机器的用户目录
+- 不影响全局 `~/.claude` 配置
+- 所有文件在项目目录内，可审计、可回滚
+- 不包含任何本机状态文件
 
-安装前建议检查：
+使用前建议检查：
 
-1. `ClaudeCode-Config-Pack/claude-home/AGENTS.md`
-2. `ClaudeCode-Config-Pack/claude-home/settings.json`
-3. `ClaudeCode-Config-Pack/claude-home/hooks/`
-4. `ClaudeCode-Config-Pack/claude-home/scripts/`
+1. `.claude/AGENTS.md`
+2. `.claude/settings.json`（如果存在）
+3. `.claude/hooks/`
+4. `.claude/scripts/`
 
 安全和网安相关 skills 只应用于合法授权的防御性测试。
 
 ## 常见问题
 
-### 会覆盖已有 Claude Code 配置吗？
+### 会影响全局 Claude Code 配置吗？
 
-安装脚本会先备份当前 `~/.claude`，然后合并复制配置。
+不会。项目级配置完全隔离，不修改 `~/.claude` 或任何全局状态。
 
-### 为什么仓库里是文件夹而不是 zip？
+### 如何团队共享配置？
 
-文件夹更容易审计、diff、fork 和按需修改。需要压缩包时，可以自行在仓库根目录执行：
+将配置 commit 到项目仓库，团队成员 clone 后运行 `bash install.sh` 即可同步配置。
 
-```bash
-zip -qry ClaudeCode-Config-Pack.zip ClaudeCode-Config-Pack
-```
+### 为什么用项目级配置而不是全局？
+
+- 新成员无需单独配置，clone 后即可使用
+- 不同项目可以用不同的 skills 和 agents 配置
+- 团队可以统一 AI 辅助行为规范
+- 配置随项目版本管理，可追踪变更历史
 
 ### 这是官方插件吗？
 

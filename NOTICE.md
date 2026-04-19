@@ -1,6 +1,6 @@
 # Notice
 
-This repository is a portable configuration bundle for Claude Code.
+This repository is a project-level configuration bundle for Claude Code.
 
 It combines local configuration work with ideas, conventions, or files derived from several ecosystems, including:
 
