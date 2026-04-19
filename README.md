@@ -84,16 +84,11 @@ CLAUDE_PROJECT_DIR=/your/project bash /path/to/claude-code-digital-nomad-config-
 - 自动将 `.claude/` 添加到项目 `.gitignore`
 - 不修改 `~/.claude` 或任何全局状态
 
-使用方式（选择一种）：
+使用方式：
 
 ```bash
-# 方式一：环境变量（推荐）
-export CLAUDE_CONFIG_DIR=/path/to/your/project
-claude
-
-# 方式二：命令行参数
 cd /path/to/your/project
-claude --parent-dir .
+CLAUDE_CONFIG_DIR=/path/to/your/project claude
 ```
 
 验证配置：

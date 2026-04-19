@@ -84,16 +84,11 @@ The installer will:
 - add `.claude/` to project `.gitignore`
 - not modify `~/.claude` or any global state
 
-Usage (choose one):
+Usage:
 
 ```bash
-# Option 1: Environment Variable (Recommended)
-export CLAUDE_CONFIG_DIR=/path/to/your/project
-claude
-
-# Option 2: Command Line Flag
 cd /path/to/your/project
-claude --parent-dir .
+CLAUDE_CONFIG_DIR=/path/to/your/project claude
 ```
 
 Verify:

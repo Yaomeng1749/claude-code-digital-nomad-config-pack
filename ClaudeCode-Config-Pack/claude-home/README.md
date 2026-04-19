@@ -13,7 +13,7 @@ Use Claude Code's own environment/configuration for transport selection, for exa
 ```bash
 export ANTHROPIC_BASE_URL=https://your-gateway.example.com
 export ANTHROPIC_AUTH_TOKEN=your-token
-claude --parent-dir .
+CLAUDE_CONFIG_DIR=. claude
 ```
 
 ### Installation Modes

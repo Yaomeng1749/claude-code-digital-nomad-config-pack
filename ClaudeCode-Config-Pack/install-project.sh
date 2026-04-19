@@ -65,19 +65,12 @@ Claude Code 项目级配置已初始化。
 配置目录: $DST
 项目目录: $PROJECT_ROOT
 
-使用方式（选择一种）:
+使用方式:
 
-1. 环境变量（推荐）:
-   export CLAUDE_CONFIG_DIR="$PROJECT_ROOT"
-   claude
-
-2. 命令行参数:
-   claude --parent-dir "$PROJECT_ROOT"
-
-3. 在项目内直接启动:
+1. 在项目目录直接启动:
    cd "$PROJECT_ROOT"
-   claude --parent-dir .
+   CLAUDE_CONFIG_DIR="$PROJECT_ROOT" claude
 
 验证配置:
-   claude --parent-dir "$PROJECT_ROOT" "读取 .claude/AGENTS.md，列出当前可用的 skills 和 agents"
+   CLAUDE_CONFIG_DIR="$PROJECT_ROOT" claude "读取 .claude/AGENTS.md，列出当前可用的 skills 和 agents"
 EOF
