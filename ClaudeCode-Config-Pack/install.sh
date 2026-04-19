@@ -6,7 +6,7 @@ set -euo pipefail
 
 PACKAGE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC="$PACKAGE_DIR/claude-home"
-PROJECT_ROOT="$(cd "$PACKAGE_DIR/.." && pwd)"
+PROJECT_ROOT="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 DST="$PROJECT_ROOT/.claude"
 
 if [ ! -d "$SRC" ]; then
@@ -68,5 +68,5 @@ Claude Code 项目级配置已初始化。
    claude --parent-dir .
 
 验证配置:
-   claude --parent-dir . "读取 .claude/AGENTS.md，列出当前可用的 skills 和 agents"
+   claude --parent-dir "$PROJECT_ROOT" "读取 .claude/AGENTS.md，列出当前可用的 skills 和 agents"
 EOF
