@@ -37,6 +37,17 @@ rsync -a \
   --exclude='auth.json' \
   "$SRC/" "$DST/"
 
+# 替换 __HOME__ 占位符为项目根目录
+if command -v perl >/dev/null 2>&1; then
+  find "$DST" -type f \( \
+    -name '*.md' -o -name '*.json' -o -name '*.toml' -o -name '*.yaml' -o -name '*.yml' -o \
+    -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.sh' -o -name '*.py' -o \
+    -name '*.txt' -o -name '*.rules' \
+  \) -print0 | xargs -0 perl -pi -e "s#__HOME__#$PROJECT_ROOT#g"
+else
+  echo "WARN: perl not found; __HOME__ paths were not rewritten." >&2
+fi
+
 # 设置脚本可执行权限
 find "$DST/scripts" "$DST/skills" -type f \( -name '*.sh' -o -name '*.py' -o -name '*.js' \) -exec chmod +x {} + 2>/dev/null || true
 
