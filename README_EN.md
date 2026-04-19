@@ -1,12 +1,12 @@
 <div align="center">
 
-# Claude Code Project-Level Config Pack
+# Claude Code Digital Nomad Config Pack
 
-**A portable, project-scoped configuration folder for Claude Code**
+**A portable digital-nomad AI workspace configuration folder for Claude Code**
 
-A project-deployable Claude Code workspace pack for research, software delivery, solution design, code review, testing, and defensive security auditing.
+A browsable Claude Code workspace pack for research, software delivery, solution design, code review, testing, and defensive security auditing. Supports both **global install** and **project-level install**.
 
-[中文](README.md) · [Quick Start](#quick-start) · [Phase Automation Skills](#phase-automation-skills) · [Security Notes](#security-notes)
+[中文](README.md) · [Global Install](#global-install) · [Project-Level Install](#project-level-install) · [Phase Automation Skills](#phase-automation-skills) · [Security Notes](#security-notes)
 
 </div>
 
@@ -14,12 +14,14 @@ A project-deployable Claude Code workspace pack for research, software delivery,
 
 ## What This Is
 
-This is a **project-level** Claude Code configuration pack — "your project is your workspace": skills, agents, commands, plugins, rules, and engineering standards are bundled into the project repository so new members get a consistent AI development environment without any global setup.
+This repository distributes a Claude Code configuration pack designed as a digital nomad AI workspace: a portable setup for people who regularly move between laptops, temporary machines, cloud hosts, and fresh environments while keeping the same skills, agents, commands, plugins, and rules.
 
-Key features:
-- **Project-scoped**: does not affect global `~/.claude`, configured via environment variable or `--parent-dir`
-- **Zero global pollution**: all config lives in project's `.claude/` directory
-- **Team consistency**: every member gets identical skills and agents
+This pack supports two installation modes:
+
+| Mode | Target User | Install Location | Scope |
+|------|-------------|------------------|-------|
+| **Global Install** | Personal multi-device use | `~/.claude` | Global, affects all projects |
+| **Project-Level Install** | Team-wide consistency | Project `.claude/` | Project-only, no global pollution |
 
 The configuration includes:
 
@@ -32,36 +34,75 @@ The configuration includes:
 
 The public repository excludes local runtime state: login credentials, tokens, sessions, history, sqlite databases, logs, and `settings.local.json`.
 
-## Quick Start
+---
 
-### Option 1: Environment Variable (Recommended)
+## Global Install
 
-```bash
-export CLAUDE_CONFIG_DIR=/path/to/your/project
-claude
-```
-
-### Option 2: Command Line Flag
+For personal multi-device use — installs to `~/.claude`, shared across all projects.
 
 ```bash
-cd /path/to/your/project
-claude --parent-dir .
-```
-
-### Option 3: Initialize Project Config
-
-```bash
+git clone https://github.com/qxryz/claude-code-digital-nomad-config-pack.git
 cd claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack
 bash install.sh
 ```
 
-The install script creates a `.claude/` directory in the project root and copies the configuration files.
+The installer will:
 
-Verify the configuration is active:
+- back up the current `~/.claude` to `~/.claude-config-backup-<timestamp>`
+- merge `skills/`, `agents/`, `commands/`, `plugins/`, `rules/`, `hooks/`, and `scripts/`
+- rewrite the public `__HOME__` placeholder to `$HOME`
+- skip auth, sessions, history, sqlite databases, logs, and other local state files
+
+After installation, restart Claude Code and ask it to read the configuration:
+
+```text
+Read ~/.claude/AGENTS.md and list the available skills, agents, and commands.
+```
+
+---
+
+## Project-Level Install
+
+For team-wide consistency — installs to project `.claude/`, does not affect `~/.claude`.
+
+```bash
+cd claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack
+bash install-project.sh
+```
+
+Or from any project directory:
+
+```bash
+cd /your/project
+CLAUDE_PROJECT_DIR=/your/project bash /path/to/claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack/install-project.sh
+```
+
+The installer will:
+
+- create `.claude/` in the project root and copy configuration
+- rewrite `__HOME__` placeholder to the project root directory
+- add `.claude/` to project `.gitignore`
+- not modify `~/.claude` or any global state
+
+Usage (choose one):
+
+```bash
+# Option 1: Environment Variable (Recommended)
+export CLAUDE_CONFIG_DIR=/path/to/your/project
+claude
+
+# Option 2: Command Line Flag
+cd /path/to/your/project
+claude --parent-dir .
+```
+
+Verify:
 
 ```text
 Read .claude/AGENTS.md and list the available skills, agents, and commands.
 ```
+
+---
 
 ## Phase Automation Skills
 
@@ -135,26 +176,22 @@ Solution design:  phase-design -> phase-validate -> phase-execute -> phase-verif
 ## Repository Layout
 
 ```text
-claude-code-digital-nomad-config-pack/
-├── .claude/                    # Project-level config (generated by install.sh)
-│   ├── AGENTS.md
-│   ├── CLAUDE.md
-│   ├── skills/
-│   ├── agents/
-│   ├── commands/
-│   ├── plugins/
-│   ├── rules/
-│   ├── hooks/
-│   ├── scripts/
-│   └── mcp-configs/
-├── ClaudeCode-Config-Pack/
-│   ├── install.sh             # Project-local initialization script
-│   ├── MANIFEST.md
-│   └── claude-home/           # Configuration source files
-├── NOTICE.md
-├── SECURITY.md
+ClaudeCode-Config-Pack/
+├── install.sh              # Global install script
+├── install-project.sh      # Project-level install script
+├── MANIFEST.md
 ├── README.md
-└── README_EN.md
+└── claude-home/            # Configuration source files
+    ├── AGENTS.md
+    ├── CLAUDE.md
+    ├── skills/
+    ├── agents/
+    ├── commands/
+    ├── plugins/
+    ├── rules/
+    ├── hooks/
+    ├── scripts/
+    └── mcp-configs/
 ```
 
 ## Requirements
@@ -165,7 +202,10 @@ Base requirements:
 - macOS or Linux shell environment
 - `bash`
 - `rsync`
+- `perl`
 - `git`
+- Node.js 20+
+- Python 3.10+
 
 Recommended tools:
 
@@ -179,37 +219,40 @@ Recommended tools:
 
 ## Security Notes
 
-Project-level configuration isolation benefits:
+The public repository has been cleaned:
 
-- Does not affect global `~/.claude`
-- All files are inside the project directory — auditable and reversible
-- No local state files included
+- no Claude Code login state
+- no `auth.json`
+- no sessions, history, telemetry, sqlite databases, or logs
+- no `settings.local.json`
+- local absolute paths are replaced with `__HOME__` and rewritten during installation
 
-Before using, inspect:
+Before installing, inspect:
 
-1. `.claude/AGENTS.md`
-2. `.claude/settings.json` (if present)
-3. `.claude/hooks/`
-4. `.claude/scripts/`
+1. `ClaudeCode-Config-Pack/claude-home/AGENTS.md`
+2. `ClaudeCode-Config-Pack/claude-home/settings.json`
+3. `ClaudeCode-Config-Pack/claude-home/hooks/`
+4. `ClaudeCode-Config-Pack/claude-home/scripts/`
 
 Use security-related skills only for authorized defensive testing.
 
 ## FAQ
 
-### Will this affect my global Claude Code setup?
+### Will global install overwrite an existing Claude Code setup?
 
-No. Project-level configuration is completely isolated and does not modify `~/.claude` or any global state.
+The installer backs up the current `~/.claude` before merging the new configuration.
 
-### How do I share config with my team?
+### Will project-level install affect my global setup?
 
-Commit the config to the project repository. Team members clone and run `bash install.sh` to sync.
+No. Project-level installation does not touch `~/.claude` at all — all files live in the project's `.claude/` directory.
 
-### Why project-level instead of global?
+### Why is the package a folder instead of a zip?
 
-- New members don't need separate setup — clone and go
-- Different projects can have different skills and agents
-- Teams can unify AI assistance behavior standards
-- Config is version-controlled with full change history
+A folder is easier to audit, diff, fork, and customize. If an archive is needed, run this from the repository root:
+
+```bash
+zip -qry ClaudeCode-Config-Pack.zip ClaudeCode-Config-Pack
+```
 
 ### Is this an official plugin?
 

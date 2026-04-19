@@ -1,6 +1,10 @@
 # Manifest
 
-Generated for **project-level deployment** — not installed to `~/.claude`.
+Generated from source configuration directory.
+
+Supports two installation modes:
+- **Global install** (`install.sh`): copies to `~/.claude`, replaces `__HOME__` with `$HOME`
+- **Project-level install** (`install-project.sh`): copies to project `.claude/`, replaces `__HOME__` with project root
 
 Included:
 
@@ -26,7 +30,7 @@ Included:
 - Added command shims: `simplify`, `loop`, `brainstorm`, `write-plan`, `execute-plan`
 - Added phase automation skills: `phase-research`, `phase-plan`, `phase-implement`, `phase-test`, `phase-review`, `phase-ship`, `phase-design`, `phase-validate`, `phase-execute`, `phase-verify`, `phase-auto`
 
-Excluded (project-relative — no global state):
+Excluded:
 
 - auth files
 - local settings
@@ -37,4 +41,3 @@ Excluded (project-relative — no global state):
 - sqlite databases
 - `.git/`
 - `.DS_Store`
-- Any `__HOME__` placeholders (project-local paths only)

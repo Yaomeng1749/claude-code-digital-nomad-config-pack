@@ -16,8 +16,11 @@ export ANTHROPIC_AUTH_TOKEN=your-token
 claude --parent-dir .
 ```
 
-### Project-Level Configuration
+### Installation Modes
 
-This directory (`claude-home/`) is the **source** configuration for project-level deployment. The `install.sh` script in the parent directory copies this to your project's `.claude/` directory.
+This directory (`claude-home/`) is the **source** configuration used by both install scripts:
 
-Do not edit files in `~/.claude` — all changes should be made here and deployed via `install.sh`.
+- `install.sh` — copies to `~/.claude` (global install)
+- `install-project.sh` — copies to project `.claude/` (project-level install)
+
+Do not edit files in `~/.claude` directly — make changes here and redeploy via the appropriate install script.
