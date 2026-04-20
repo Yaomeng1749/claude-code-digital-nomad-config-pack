@@ -31,6 +31,8 @@
 
 ## 快速安装
 
+### 全局安装
+
 ```bash
 git clone https://github.com/Yaomeng1749/claude-code-digital-nomad-config-pack.git
 cd claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack
@@ -48,6 +50,30 @@ bash install.sh
 
 ```text
 请读取 ~/.claude/AGENTS.md，并列出当前可用的 skills、agents、commands。
+```
+
+### 项目级安装
+
+如果不想把配置写入全局 `~/.claude`，可以只安装到某个项目目录：
+
+```bash
+git clone https://github.com/Yaomeng1749/claude-code-digital-nomad-config-pack.git
+cd claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack
+bash install.sh --scope project --project-dir /path/to/your/project
+```
+
+项目级安装会：
+
+- 把配置安装到 `/path/to/your/project/.claude/`
+- 在项目根目录创建或追加 `CLAUDE.md` 入口说明
+- 如果项目已有 `CLAUDE.md`，先生成 `CLAUDE.md.backup-<timestamp>`
+- 不修改全局 `~/.claude`
+- 不复制 auth、session、history、sqlite、日志等本机状态
+
+安装后从该项目根目录打开 Claude Code，并让它读取项目说明：
+
+```text
+请读取当前项目的 CLAUDE.md，并列出 .claude/ 下的 project-local skills、agents、commands。
 ```
 
 ## 阶段化自动化 Skills
@@ -189,7 +215,7 @@ README_EN.md
 
 ### 会覆盖已有 Claude Code 配置吗？
 
-安装脚本会先备份当前 `~/.claude`，然后合并复制配置。
+默认全局安装会先备份当前 `~/.claude`，然后合并复制配置。项目级安装只写入目标项目的 `.claude/`，并备份项目根目录已有的 `CLAUDE.md`。
 
 ### 为什么仓库里是文件夹而不是 zip？
 

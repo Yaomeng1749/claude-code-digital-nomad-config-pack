@@ -31,6 +31,8 @@ The public repository excludes local runtime state: login credentials, tokens, s
 
 ## Quick Install
 
+### Global Install
+
 ```bash
 git clone https://github.com/Yaomeng1749/claude-code-digital-nomad-config-pack.git
 cd claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack
@@ -48,6 +50,30 @@ After installation, restart Claude Code and ask it to read the configuration:
 
 ```text
 Read ~/.claude/AGENTS.md and list the available skills, agents, and commands.
+```
+
+### Project-Level Install
+
+If you do not want to write into global `~/.claude`, install the pack into a single project:
+
+```bash
+git clone https://github.com/Yaomeng1749/claude-code-digital-nomad-config-pack.git
+cd claude-code-digital-nomad-config-pack/ClaudeCode-Config-Pack
+bash install.sh --scope project --project-dir /path/to/your/project
+```
+
+Project-level install will:
+
+- install the pack into `/path/to/your/project/.claude/`
+- create or append a project-root `CLAUDE.md` entry
+- back up an existing `CLAUDE.md` as `CLAUDE.md.backup-<timestamp>`
+- leave global `~/.claude` untouched
+- skip auth, sessions, history, sqlite databases, logs, and other local runtime state
+
+After installation, open Claude Code from that project root and ask it to read the project entry:
+
+```text
+Read this project's CLAUDE.md and list project-local skills, agents, and commands under .claude/.
 ```
 
 ## Phase Automation Skills
@@ -189,7 +215,7 @@ Use security-related skills only for authorized defensive testing.
 
 ### Will this overwrite an existing Claude Code setup?
 
-The installer backs up the current `~/.claude` before merging the new configuration.
+Global install backs up the current `~/.claude` before merging the new configuration. Project-level install writes only to the target project's `.claude/` directory and backs up an existing project-root `CLAUDE.md`.
 
 ### Why is the package a folder instead of a zip?
 

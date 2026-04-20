@@ -26,6 +26,12 @@ Included:
 - Added command shims: `simplify`, `loop`, `brainstorm`, `write-plan`, `execute-plan`
 - Added phase automation skills: `phase-research`, `phase-plan`, `phase-implement`, `phase-test`, `phase-review`, `phase-ship`, `phase-design`, `phase-validate`, `phase-execute`, `phase-verify`, `phase-auto`
 
+Installer support:
+
+- Global install to `~/.claude`
+- Project-level install to `<project>/.claude` via `bash install.sh --scope project --project-dir <project>`
+- Project entry shim in `<project>/CLAUDE.md`
+
 Excluded:
 
 - auth files

@@ -49,7 +49,7 @@
 
 ## 一键部署
 
-在目标电脑上解压本目录后执行：
+全局安装会合并写入目标机器的 `~/.claude`：
 
 ```bash
 cd ClaudeCode-Config-Pack
@@ -57,6 +57,15 @@ bash install.sh
 ```
 
 脚本会合并写入 `~/.claude`，不会删除目标电脑已有的登录态。安装前会在目标机器生成 `~/.claude-config-backup-时间戳` 备份。
+
+如果只想在单个项目里试用，不想修改全局 `~/.claude`：
+
+```bash
+cd ClaudeCode-Config-Pack
+bash install.sh --scope project --project-dir /path/to/your/project
+```
+
+项目级安装会把配置写入目标项目的 `.claude/`，并在项目根目录创建或追加 `CLAUDE.md` 入口说明。若项目已有 `CLAUDE.md`，脚本会先生成 `CLAUDE.md.backup-时间戳`。
 
 ## 给 AI 的一键部署提示词
 
@@ -70,6 +79,18 @@ bash install.sh
 4. 检查配置文件里是否还有 __HOME__ 绝对路径；如果有，把它替换成当前用户的 $HOME。
 5. 不要复制或覆盖任何 auth/token/session/history/log/sqlite 文件。
 6. 最后告诉我安装路径、备份路径、还缺哪些依赖。
+```
+
+项目级安装提示词：
+
+```text
+请把这个 Claude Code 配置包安装到当前项目级别：
+1. 进入 ClaudeCode-Config-Pack 目录。
+2. 执行 bash install.sh --scope project --project-dir 当前项目根目录。
+3. 检查 当前项目/.claude/AGENTS.md、skills、agents、commands、plugins 是否存在。
+4. 检查当前项目根目录 CLAUDE.md 是否包含读取 .claude/ 的入口说明。
+5. 不要修改全局 ~/.claude，不要复制或覆盖任何 auth/token/session/history/log/sqlite 文件。
+6. 最后告诉我项目安装路径、备份路径、以及如何在该项目内验证。
 ```
 
 ## 依赖要求
